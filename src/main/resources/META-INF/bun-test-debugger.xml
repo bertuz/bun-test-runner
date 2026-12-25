@@ -1,0 +1,8 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <platform.dap.debugAdapterSupportProvider
+                implementation="io.github.bertuz.buntestrunner.debug.BunTestDebugAdapterProvider"/>
+        <platform.dap.launchArgumentsProvider
+                implementation="io.github.bertuz.buntestrunner.debug.BunTestLaunchArgumentsProvider"/>
+    </extensions>
+</idea-plugin>

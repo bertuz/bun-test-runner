@@ -1,0 +1,27 @@
+<idea-plugin>
+    <id>io.github.bertuz.bun-test-runner</id>
+    <name>Bun Tests in the Gutter</name>
+    <vendor url="https://github.com/bertuz">bertuz</vendor>
+
+    <description><![CDATA[
+        <p>Run <code>bun test</code> from the editor gutter and see the results in the test tree.</p>
+        <ul>
+            <li>Gutter icons for <code>describe</code>, <code>test</code> and <code>it</code>.</li>
+            <li>Run a single test, a block, a file or a directory.</li>
+            <li>Debug tests, if the JetBrains Bun plugin is installed.</li>
+            <li>Navigate from a result or a stack trace to the source.</li>
+        </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.platform.testRunner</depends>
+    <depends>JavaScript</depends>
+    <depends optional="true" config-file="bun-test-debugger.xml">intellij.javascript.bun</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <configurationType implementation="io.github.bertuz.buntestrunner.run.BunTestConfigurationType"/>
+        <runConfigurationProducer implementation="io.github.bertuz.buntestrunner.run.BunTestConfigurationProducer"/>
+        <runLineMarkerContributor language="JavaScript"
+                                  implementationClass="io.github.bertuz.buntestrunner.run.BunTestLineMarkerContributor"/>
+    </extensions>
+</idea-plugin>
